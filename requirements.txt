@@ -6,5 +6,7 @@ itsdangerous==2.2.0
 Jinja2==3.1.6
 MarkupSafe==3.0.4
 pillow==13.0.0
+psycopg==3.3.11
+psycopg-binary==3.3.11
 qrcode==8.3.1
 Werkzeug==3.1.9

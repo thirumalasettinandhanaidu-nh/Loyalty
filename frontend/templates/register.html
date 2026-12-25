@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join S9 Loyalty Club</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+
+        <h1 class="brand-title">S9 GARMENTS</h1>
+        <h2>Join S9 Loyalty Club!</h2>
+
+        <form method="POST">
+
+            <form method="POST">
+
+    <div class="form-group">
+        <label>Nick Name</label>
+        <input
+            type="text"
+            name="name"
+            placeholder="Enter your nick name"
+            required
+        >
+    </div>
+
+    <div class="form-group">
+        <label>Mobile Number</label>
+        <input
+            type="tel"
+            name="mobile"
+            placeholder="Enter 10-digit mobile number"
+            pattern="[0-9]{10}"
+            required
+        >
+    </div>
+
+    <button type="submit" class="button">
+        Register
+    </button>
+
+</form>
