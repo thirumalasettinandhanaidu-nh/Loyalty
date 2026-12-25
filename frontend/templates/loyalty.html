@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>S9 Rewards Club | Member Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f0e7;
+            color: #202d29;
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 45px 24px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            letter-spacing: 5px;
+            color: #123c32;
+            margin: 0;
+        }
+
+        .subtitle {
+            color: #827968;
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-top: 10px;
+        }
+
+        .gold-line {
+            width: 55px;
+            height: 3px;
+            background: #c6a45b;
+            margin: 22px auto;
+        }
+
+        .welcome {
+            margin-bottom: 22px;
+        }
+
+        .welcome h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 600;
+            margin: 0 0 8px;
+            color: #183d32;
+        }
+
+        .welcome p {
+            color: #817b70;
+            font-size: 14px;
+        }
+
+        .membership-card {
+            background: linear-gradient(135deg, #5A1830, #2B0B18);
+            color: #fff;
+            padding: 32px;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(14, 49, 40, 0.20);
+            margin-bottom: 25px;
+        }
+
+        .membership-card::after {
+            content: "";
+            position: absolute;
+            width: 230px;
+            height: 230px;
+            border: 1px solid rgba(215, 185, 115, 0.25);
+            border-radius: 50%;
+            right: -85px;
+            top: -100px;
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .card-brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            color: #e5ca8b;
+        }
+
+        .card-label {
+            color: #d6c7a7;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .member-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            margin: 35px 0 8px;
+            color: #fff;
+            overflow-wrap: anywhere;
+        }
+
+        .member-id {
+            color: #d6c7a7;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        .member-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+            gap: 12px;
+        }
+
+        .member-type {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #e5ca8b;
+        }
+
+        .active {
+            background: #e5ca8b;
+            color: #5A1830;
+            padding: 8px 15px;
+            border-radius: 30px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .profile {
+            background: linear-gradient(135deg, #EAD9AC, #D2B46F);;
+            padding: 28px;
+            border-radius: 18px;
+            box-shadow: 0 10px 28px rgba(90, 24, 48, 0.12);
+            margin-bottom: 25px;
+
+        
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            color: #5A1830;
+            margin: 0 0 20px;
+        }
+
+        .detail {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee9df;
+            font-size: 13px;
+        }
+
+        .detail:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #30251D;
+            font-weight: 600;
+        }
+
+        .detail-value {
+            color: #17110D;
+            font-weight: 800;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .rewards {
+            background: #e8e1d2;
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+        }
+
+        .reward-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .rewards p {
+            color: #716b5e;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .coming-soon {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 9px 18px;
+            border: 1px solid #b59a60;
+            border-radius: 30px;
+            color: #755c2c;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 35px;
+            color: #9b9385;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 500px) {
+            .page {
+                padding: 30px 17px;
+            }
+
+            .brand {
+                font-size: 29px;
+            }
+
+            .membership-card {
+                padding: 24px;
+            }
+
+            .member-name {
+                font-size: 24px;
+            }
+
+            .profile {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <header class="header">
+        <h1 class="brand">S9 GARMENTS</h1>
+        <div class="gold-line"></div>
+        <p class="subtitle">The Art of Loyalty</p>
+    </header>
+
+    <section class="welcome">
+        <h2>Welcome, {{ customer.name }}.</h2>
+        <p>Your exclusive S9 Rewards Club membership awaits.</p>
+    </section>
+
+    <section class="membership-card">
+
+        <div class="card-top">
+            <div class="card-brand">S9 Loyalty</div>
+            <div class="card-label">MEMBER CARD</div>
+        </div>
+
+        <h2 class="member-name">{{ customer.name }}</h2>
+
+        <div class="member-id">
+            MEMBER ID · S9-{{ customer.id }}
+        </div>
+
+        <div class="member-footer">
+            <span class="member-type">EXCLUSIVE MEMBER</span>
+            <span class="active">ACTIVE</span>
+        </div>
+
+    </section>
+
+    <section class="profile">
+
+        <h2 class="section-title">Personal Details</h2>
+
+        <div class="detail">
+            <span class="detail-label">Full Name</span>
+            <span class="detail-value">{{ customer.name }}</span>
+        </div>
+
+        <div class="detail">
+            <span class="detail-label">Membership ID</span>
+            <span class="detail-value">S9-{{ customer.id }}</span>
+        </div>
+
+        <div class="detail">
+            <span class="detail-label">Mobile Number</span>
+            <span class="detail-value">
+                {{ customer.mobile[:2] }}******{{ customer.mobile[-2:] }}
+            </span>
+        </div>
+
+    </section>
+
+    <section class="rewards">
+
+        <div class="reward-icon">✦</div>
+
+        <h2 class="section-title">Your Rewards Journey</h2>
+
+        <p>
+            Every purchase brings you closer to something special.
+            Discover exclusive benefits and rewards at S9 Garments.
+        </p>
+
+        <span class="coming-soon">REWARDS COMING SOON</span>
+
+    </section>
+
+    <footer class="footer">
+        S9 GARMENTS · MADE FOR YOU
+    </footer>
+
+</div>
+
+</body>
+</html>

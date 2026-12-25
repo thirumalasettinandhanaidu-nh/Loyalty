@@ -15,7 +15,9 @@
         <p>Welcome, {{ name }}!</p>
         <p>You have successfully joined S9 Rewards Club.</p>
 
-        <a href="/" class="button">Back to Home</a>
+        <a href="{{ url_for('loyalty') }}" class="button">
+    Go to Loyalty Club
+</a>
     </div>
 </body>
 </html>
